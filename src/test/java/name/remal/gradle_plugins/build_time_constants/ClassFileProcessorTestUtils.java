@@ -125,17 +125,26 @@ abstract class ClassFileProcessorTestUtils {
 
         @Override
         protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
-            final Class<?> clazz;
-            try {
-                clazz = findClass(name);
-            } catch (ClassNotFoundException ignored) {
+            synchronized (getClassLoadingLock(name)) {
+                Class<?> clazz = findLoadedClass(name);
+
+                if (clazz == null) {
+                    try {
+                        clazz = findClass(name);
+                    } catch (ClassNotFoundException ignored) {
+                        // do nothing
+                    }
+                }
+
+                if (clazz != null) {
+                    if (resolve) {
+                        resolveClass(clazz);
+                    }
+                    return clazz;
+                }
+
                 return super.loadClass(name, resolve);
             }
-
-            if (resolve) {
-                resolveClass(clazz);
-            }
-            return clazz;
         }
 
     }
