@@ -46,6 +46,8 @@ jobs:
           spring.cloud.aws.s3.path-style-access-enabled: 'true'
           spring.cloud.aws.credentials.access-key: ${{secrets.OVH_US_MAVEN_CENTRAL_MIRROR_ACCESS}}
           spring.cloud.aws.credentials.secret-key: ${{secrets.OVH_US_MAVEN_CENTRAL_MIRROR_SECRET}}
+          kagami.upstream.failure-threshold: '2147483647' # effectively disables the circuit breaker: never opens
+          logging.level.am.ik.kagami.repository: DEBUG
           management.otlp.metrics.export.enabled: 'false'
     steps:
     - name: Setup Java ${{env.DEFAULT_JAVA_VERSION}}
